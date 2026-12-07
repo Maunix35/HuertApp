@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:huert_app/styles/app_colors.dart';
-import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/styles/huerto_info.dart';
 import 'package:huert_app/widgets/info_card.dart';
 import 'package:huert_app/widgets/carousel_dots.dart';
+import 'package:huert_app/styles/tts_service.dart';
+import 'package:huert_app/widgets/custom_app_bar.dart';
 
 class HuertoMacetaScreen extends StatefulWidget {
   const HuertoMacetaScreen({super.key});
@@ -70,6 +71,7 @@ final List<HuertoInfo> _textos = [
 
 @override
   void dispose() {
+     TtsService.stop();
     _pageController.dispose();
     super.dispose();
   }
@@ -77,19 +79,7 @@ final List<HuertoInfo> _textos = [
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: greenapp,
-        elevation: 2,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Image.asset('assets/images/volver.png'),
-          onPressed: () => Navigator.pop(context),
-          ),  
-        title: const Text(
-          'Macetas',
-          style: AppTextStyles.appBarTitle,
-        ),
-      ), 
+      appBar: const CustomAppBar(title: 'Huerto en maceta'),
       body: Column(
         children:[
           const SizedBox(height: 40),
@@ -99,6 +89,7 @@ final List<HuertoInfo> _textos = [
                 controller: _pageController,
                 itemCount: _textos.length,
                 onPageChanged: (index) {
+                   TtsService.stop();
                    setState(() => _currentPage = index);
                },
                itemBuilder: (context, index){

@@ -1,10 +1,15 @@
+//import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:huert_app/cuidado_huerto.dart';
 import 'package:huert_app/conocetuhuerto.dart';
 import 'package:huert_app/crear_huerto.dart';
 import 'package:huert_app/styles/app_colors.dart';
-import 'package:huert_app/styles/app_text_styles.dart';
+//import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/widgets/app_button.dart';
 import 'package:huert_app/cultivos_guia.dart';
+import 'package:huert_app/intro_screen.dart';
+import 'package:huert_app/widgets/custom_app_bar.dart';
+
 void main() {
   runApp(const MainApp());
 }
@@ -19,7 +24,7 @@ class MainApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: const Color(0xFFEFF1F8),
       ),
-      home: const HuertappHomePage(),
+      home: const IntroScreen(),
     );
   }
 }
@@ -30,14 +35,10 @@ class HuertappHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: greenapp,
-        elevation: 2,
-        centerTitle: true,        
-        title: const Text(
-          'HUERTApp',
-          style: AppTextStyles.appBarTitle,
-        ),
+      appBar: const CustomAppBar(
+        titleImage: 'assets/images/title.png',
+        title: 'HUERTApp',
+        showBack: false,
       ),
       body: Center(
         child: Padding(
@@ -62,7 +63,7 @@ class HuertappHomePage extends StatelessWidget {
                    },
                   ),
                   AppButton(
-                     emoji:'⚒️',
+                     emoji:'🪏',
                      text: 'CREA TU HUERTO',
                      color: greenapp,
                      onPressed: () {
@@ -74,12 +75,23 @@ class HuertappHomePage extends StatelessWidget {
                   ),
                   AppButton(
                      emoji:'👨🏼‍🌾',
-                     text: 'Guia de cultivos',
+                     text: 'GUÍA DE CULTIVOS',
                      color: greenapp,
                      onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (context) => const GuiaCultivos()),
+                        );
+                     },
+                  ),
+                  AppButton(
+                     emoji:'🤲',
+                     text: 'CUIDADOS',
+                     color: greenapp,
+                     onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const CuidadoHuerta()),
                         );
                      },
                   ),

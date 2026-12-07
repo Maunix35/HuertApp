@@ -36,54 +36,53 @@ class CreaHuerto extends StatelessWidget {
             mainAxisSpacing: 16,
             crossAxisSpacing: 16,
             childAspectRatio: 1,
-          children: [
-            AppButton(
-              emoji: '🌱',
-              text: 'Cama de cultivo',
-              color: greenapp,
-              onPressed: () {
-                Navigator.push(
-                   context,
+            children: [
+              AppButton(
+                emoji: '🌱',
+                text: 'CAMA DE CULTIVO',
+                color: greenapp,
+                onPressed: () {
+                   Navigator.push(
+                      context,
                       MaterialPageRoute(builder: (context) => const HuertoBlandoScreen()),
-                );
-              },
-            ),
-            //const SizedBox(height: 24),
-            AppButton(
-              emoji: '🪴',
-              text: 'Macetas',
-              color: greenapp,
-              onPressed: () {
+                   );
+                },
+              ),
+              AppButton(
+                 emoji: '🪴',
+                 text: 'MACETAS',
+                 color: greenapp,
+                 onPressed: () {
                     Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const HuertoMacetaScreen()),
-                );
-              },
-            ),
-             AppButton(
-              emoji: '​🍂',
-              text: 'Sustrato',
-              color: greenapp,
-              onPressed: () {
+                      context,
+                      MaterialPageRoute(builder: (context) => const HuertoMacetaScreen()),
+                    );
+                 },
+              ),
+              AppButton(
+                 emoji: '​🍂',
+                 text: 'SUSTRATO',
+                 color: greenapp,
+                 onPressed: () {
                     Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const SustratoScreen()),
-                );
-              },
-            ),
-             AppButton(
+                      context,
+                      MaterialPageRoute(builder: (context) => const SustratoScreen()),
+                    );
+                  },
+              ),
+              AppButton(
               emoji: '🛖',
-              text: 'Macrotunel',
+              text: 'MACROTÚNEL',
               color: greenapp,
               onPressed: () {
                     Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const MacroScreen()),
-                );
+                      context,
+                      MaterialPageRoute(builder: (context) => const MacroScreen()),
+                    );
               },
             ),
-          ],
-        ),
+            ],
+          ),
         ),
       )
     );

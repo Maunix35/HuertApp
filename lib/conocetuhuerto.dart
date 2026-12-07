@@ -38,7 +38,7 @@ class Conocetuhuerta extends StatelessWidget {
             children: [
                      AppButton(
                           emoji: '❓',
-                          text: '¿QUE ES UN HUERTO?',
+                          text: '¿QUÉ ES UN HUERTO?',
                           color: greenapp,
                           onPressed: () {
                                Navigator.push(
@@ -59,7 +59,7 @@ class Conocetuhuerta extends StatelessWidget {
                                       },
                                   ),
                      AppButton(
-                                      emoji: '👣',
+                                      emoji: '📋',
                                       text: 'TOMA EN CUENTA',
                                       color: greenapp,
                                       onPressed: () {

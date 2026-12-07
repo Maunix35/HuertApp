@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/styles/huerto_info.dart';
 import 'package:huert_app/styles/tts_service.dart';
+
 class InfoCard extends StatelessWidget {
   final HuertoInfo info;
   final Color accentColor;
@@ -13,6 +15,8 @@ class InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tieneTitulo = info.titulo.trim().isNotEmpty;
+    final tieneDescripcion = info.descripcion.trim().isNotEmpty;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Container(
@@ -21,41 +25,56 @@ class InfoCard extends StatelessWidget {
           border: Border.all(color: accentColor.withValues(alpha: 0.4)),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              info.titulo,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: accentColor,
-              ),
-            ),
-             IconButton(
-                  icon: Icon(Icons.volume_up, color: accentColor),
-                  onPressed: () {
-                    TtsService.speak('${info.titulo}. ${info.descripcion}');
-                  },
+        child: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (tieneTitulo)
+                  Text(
+                    info.titulo.trim(),
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.titulo.copyWith(color: accentColor),
+                  ),
+                if (tieneTitulo || tieneDescripcion)
+                  IconButton(
+                    icon: Icon(Icons.volume_up, color: accentColor),
+                    iconSize: 40,     
+                    tooltip: 'Escuchar',
+                    onPressed: () {
+                      final partes = [info.titulo.trim(), info.descripcion.trim()]
+                          .where((t) => t.isNotEmpty)
+                          .toList();
+                      TtsService.speak(partes.join('. '));
+                    },
+                  ),
+                if (tieneDescripcion) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    info.descripcion,
+                    textAlign: TextAlign.justify,
+                    style: AppTextStyles.descripcion,
+                  ),
+                ],
+                const SizedBox(height: 16),
+                SizedBox(
+                  height: 180,
+                  child: info.imagen.isEmpty
+                      ? const Icon(Icons.image_not_supported,
+                          size: 80, color: Colors.grey)
+                      : Image.asset(
+                          info.imagen,
+                          fit: BoxFit.contain,
+                          errorBuilder: (_, __, ___) => const Icon(
+                              Icons.image_not_supported,
+                              size: 80,
+                              color: Colors.grey),
+                        ),
                 ),
-            const SizedBox(height: 16),
-            Text(
-              info.descripcion,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 16,
-                height: 1.4,
-              ),
+              ],
             ),
-            const SizedBox(height: 16),
-            Image.asset(
-              info.imagen,
-              height: 320,
-              fit: BoxFit.contain,
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:huert_app/styles/app_colors.dart';
-import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/styles/huerto_info.dart';
 import 'package:huert_app/widgets/info_card.dart';
 import 'package:huert_app/widgets/carousel_dots.dart';
+import 'package:huert_app/styles/tts_service.dart';
+import 'package:huert_app/widgets/custom_app_bar.dart';
+
 
 class CebollaScreen extends StatefulWidget {
   const CebollaScreen({super.key});
@@ -19,8 +21,9 @@ class _CebollaScreen extends State<CebollaScreen> {
   final List<HuertoInfo> _textos = [
    HuertoInfo(
        titulo: 'Información',
-       descripcion:'Dificultad: Fácil\nTipo de Siembra: Semillero\nProfundidad de Siembra: 1 cm\nDistancia Entre Plantas: 10 a 15 cm\nLuz Solar: Pleno sol\nRiego: Regular\nTiempo Cosecha: 12 a 16 semanas (3 a 4 meses)',
+       descripcion:'*Dificultad:* Fácil\n*Tipo de Siembra:* Semillero\nProfundidad de Siembra: 1 cm\n*Distancia Entre Plantas:* 10 a 15 cm\n*Luz Solar*: Pleno sol\n*Riego*: Regular\nTiempo *Cosecha*: 12 a 16 semanas (3 a 4 meses)',
        imagen: '',
+       alineacion: TextAlign.left,
    ),
    HuertoInfo(
        titulo: 'Siembra',
@@ -45,34 +48,23 @@ class _CebollaScreen extends State<CebollaScreen> {
   ];
   @override
   void dispose() {
+    TtsService.stop();
     _pageController.dispose();
     super.dispose();
   } 
   @override
    Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: greenapp,
-        elevation: 2,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Image.asset('assets/images/volver.png'),
-          onPressed: () => Navigator.pop(context),
-          ),  
-        title: const Text(
-          'Cebolla',
-          style: AppTextStyles.appBarTitle,
-        ),
-      ), 
+      appBar: const CustomAppBar(title: 'Cebolla'),
       body: Column(
         children:[
-          const SizedBox(height: 40),
-          SizedBox(
-            height: 600,
+          const SizedBox(height: 16),
+          Expanded(
             child: PageView.builder(
                 controller: _pageController,
                 itemCount: _textos.length,
                 onPageChanged: (index) {
+                   TtsService.stop();
                    setState(() => _currentPage = index);
                },
                itemBuilder: (context, index){

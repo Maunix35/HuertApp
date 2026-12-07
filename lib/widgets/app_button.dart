@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:huert_app/styles/app_text_styles.dart';
-
+import 'package:auto_size_text/auto_size_text.dart';
 
 class AppButton extends StatelessWidget {
   final String emoji;
@@ -19,7 +19,6 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  ElevatedButton(
-      //child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
@@ -31,17 +30,26 @@ class AppButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            //const SizedBox(height: 4),
             Text(emoji, style: const TextStyle(fontSize: 24)),
             const SizedBox(height: 4),
-            Text(
-              text,
-              textAlign: TextAlign.center,
-              style: AppTextStyles.boton,
-            ),
+            SizedBox(
+               width: double.infinity,
+               child: AutoSizeText(
+                    text,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    minFontSize: 12,
+                    wrapWords: false,
+                    style: AppTextStyles.boton,
+               ),
+           ),
+           // Text(
+             // text,
+              //textAlign: TextAlign.center,
+              //style: AppTextStyles.boton,
+           // ),
           ],
         ),
-      //),
     );
   }
 }

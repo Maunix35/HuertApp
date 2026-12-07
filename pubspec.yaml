@@ -7,6 +7,7 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
+  auto_size_text: ^3.0.0
   flutter:
     sdk: flutter
   flutter_tts: ^4.2.0
@@ -15,6 +16,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
@@ -23,3 +26,16 @@ flutter:
   - assets/images/huerto_blando/
   - assets/images/tools/
 
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/images/hoja.png
+  android_12:
+    color: "#FFFFFF"
+    image: assets/images/hoja.png
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/icono_foreground.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/logo_launcher.png"

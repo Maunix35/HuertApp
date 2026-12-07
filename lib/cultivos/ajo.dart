@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:huert_app/styles/app_colors.dart';
-import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/styles/huerto_info.dart';
 import 'package:huert_app/widgets/info_card.dart';
 import 'package:huert_app/widgets/carousel_dots.dart';
+import 'package:huert_app/styles/tts_service.dart';
+import 'package:huert_app/widgets/custom_app_bar.dart';
 
-class CebollaScreen extends StatefulWidget {
-  const CebollaScreen({super.key});
+class Ajoscreen extends StatefulWidget {
+  const Ajoscreen({super.key});
 
   @override
-  State<CebollaScreen> createState() => _CebollaScreen();
+  State<Ajoscreen> createState() => _Ajoscreen();
 }
 
-class _CebollaScreen extends State<CebollaScreen> {
+class _Ajoscreen extends State<Ajoscreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
   final List<HuertoInfo> _textos = [
    HuertoInfo(
        titulo: 'Información',
-       descripcion:'Dificultad: Fácil\nTipo de Siembra: Siembra directa por dientes\nProfundidad de Siembra: 2 a 4 cm\nDistancia Entre Plantas: 10 a 15 cmnLuz Solar: Pleno sol\nRiego: Escaso a moderado\nTiempo Cosecha: 5 a 7 meses',
+       descripcion:'*Dificultad:* Fácil\n*Tipo de Siembra:* Siembra directa por dientes\n*Profundidad de Siembra:* 2 a 4 cm\n*Distancia Entre Plantas:* 10 a 15 cm\n*Luz Solar:* Pleno sol\n*Riego:* Escaso a moderado\n*Tiempo Cosecha:* 5 a 7 meses',
        imagen: '',
+       alineacion: TextAlign.left,
    ),
    HuertoInfo(
        titulo: 'Siembra',
@@ -50,34 +52,23 @@ class _CebollaScreen extends State<CebollaScreen> {
   ];
   @override
   void dispose() {
+    TtsService.stop();
     _pageController.dispose();
     super.dispose();
   } 
   @override
    Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: greenapp,
-        elevation: 2,
-        centerTitle: true,
-        leading: IconButton(
-          icon: Image.asset('assets/images/volver.png'),
-          onPressed: () => Navigator.pop(context),
-          ),  
-        title: const Text(
-          'Ajo*/',
-          style: AppTextStyles.appBarTitle,
-        ),
-      ), 
+      appBar: const CustomAppBar(title: 'Ajo'),
       body: Column(
         children:[
-          const SizedBox(height: 40),
-          SizedBox(
-            height: 600,
+          const SizedBox(height: 16),
+          Expanded(
             child: PageView.builder(
                 controller: _pageController,
                 itemCount: _textos.length,
                 onPageChanged: (index) {
+                   TtsService.stop();
                    setState(() => _currentPage = index);
                },
                itemBuilder: (context, index){

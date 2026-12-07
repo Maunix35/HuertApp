@@ -4,6 +4,7 @@ import 'package:huert_app/styles/app_text_styles.dart';
 import 'package:huert_app/styles/huerto_info.dart';
 import 'package:huert_app/widgets/info_card.dart';
 import 'package:huert_app/widgets/carousel_dots.dart';
+import 'package:huert_app/styles/tts_service.dart';
 
 class SustratoScreen extends StatefulWidget {
   const SustratoScreen({super.key});
@@ -55,6 +56,7 @@ final List<HuertoInfo> _textos = [
 ];
 @override
   void dispose() {
+    TtsService.stop();
     _pageController.dispose();
     super.dispose();
   }
@@ -84,6 +86,7 @@ final List<HuertoInfo> _textos = [
                 controller: _pageController,
                 itemCount: _textos.length,
                 onPageChanged: (index) {
+                   TtsService.stop();
                    setState(() => _currentPage = index);
                },
                itemBuilder: (context, index){

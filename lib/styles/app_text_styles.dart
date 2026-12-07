@@ -15,13 +15,13 @@ class AppTextStyles {
   );
 
   static const TextStyle titulo = TextStyle(
-    fontSize: 20,
+    fontSize: 25,
     fontWeight: FontWeight.bold,
     color: greenapp,
   );
 
   static const TextStyle descripcion = TextStyle(
-    fontSize: 15,
+    fontSize: 20,
     height: 1.4,
     color: Colors.black87,
   );

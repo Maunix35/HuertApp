@@ -7,6 +7,7 @@ import 'package:huert_app/cultivos/chile.dart';
 import 'package:huert_app/cultivos/rabano.dart';
 import 'package:huert_app/cultivos/cilantro.dart';
 import 'package:huert_app/cultivos/cebolla.dart';
+import 'package:huert_app/cultivos/ajo.dart';
 
 class GuiaCultivos extends StatelessWidget {
   const GuiaCultivos({super.key});
@@ -23,7 +24,7 @@ class GuiaCultivos extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
           ),  
         title: const Text(
-          'Guia de cultivos',
+          'Guía de cultivos',
           style: AppTextStyles.appBarTitle,
         ),
       ),
@@ -40,7 +41,7 @@ class GuiaCultivos extends StatelessWidget {
           children: [
             AppButton(
               emoji: '🍅',
-              text: 'Tomate',
+              text: 'TOMATE',
               color: greenapp,
               onPressed: () {
                 Navigator.push(
@@ -51,7 +52,7 @@ class GuiaCultivos extends StatelessWidget {
             ),
             AppButton(
               emoji: '🌶️',
-              text: 'Chile Jalapeño',
+              text: 'CHILE JALAPEÑO',
               color: greenapp,
               onPressed: () {
                 Navigator.push(
@@ -62,7 +63,7 @@ class GuiaCultivos extends StatelessWidget {
             ),
             AppButton(
               emoji: '🫜',
-              text: 'Rabano',
+              text: 'RABANO',
               color: greenapp,
               onPressed: () {
                 Navigator.push(
@@ -73,7 +74,7 @@ class GuiaCultivos extends StatelessWidget {
             ),
             AppButton(
               emoji: '☘️​',
-              text: 'Cilantro',
+              text: 'CILANTRO',
               color: greenapp,
               onPressed: () {
                 Navigator.push(
@@ -84,7 +85,7 @@ class GuiaCultivos extends StatelessWidget {
             ),
             AppButton(
               emoji: '🧅',
-              text: 'Cebolla Blanca',
+              text: 'CEBOLLA',
               color: greenapp,
               onPressed: () {
                 Navigator.push(
@@ -100,7 +101,7 @@ class GuiaCultivos extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                    context,
-                      MaterialPageRoute(builder: (context) => const TomateScreen()),
+                      MaterialPageRoute(builder: (context) => const Ajoscreen()),
                 );
               },
             ),
